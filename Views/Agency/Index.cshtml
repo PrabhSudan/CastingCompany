@@ -1,0 +1,64 @@
+﻿@model List<CastingCompany.Models.ViewModels.Influencers.InfluencerViewModel>
+@{
+    ViewData["Title"] = "Agency Dashboard";
+}
+
+<h2 style="text-align:center; margin-top:20px;">Agency Dashboard</h2>
+
+<div style="text-align:center; margin:20px;">
+    <a asp-controller="Influencer" asp-action="Create"
+       class="btn btn-success" style="padding:10px 20px; text-decoration:none; font-weight:bold;">
+        Add New Influencer
+    </a>
+</div>
+
+<div style="text-align:center; margin-bottom:20px;">
+    <input type="text" id="searchBox" placeholder="Search Influencer..."
+           style="padding:8px; width:300px; border-radius:5px; border:1px solid #ccc;">
+</div>
+
+<h4 style="margin-left:20px;">Recommended Influencers</h4>
+
+<h4 style="margin-left:20px; margin-top:30px;">All Influencers</h4>
+<table class="table table-bordered table-striped" style="margin-left:20px; margin-right:20px;">
+    <thead class="table-primary">
+        <tr>
+            <th>Name</th>
+            <th>SocialMediaHandle</th>
+            <th>Platform</th>
+            <th>Niche</th>
+            <th>ProfileLink </th>
+        </tr>
+    </thead>
+    <tbody id="influencerList">
+        @foreach (var influencer in Model)
+        {
+            <tr>
+                <td>@influencer.Name</td>
+                <td>@influencer.SocialMediaHandle</td>
+                <td>@influencer.Platform</td>
+                <td>@influencer.Niche</td>
+                <td><a href="@influencer.ProfileLink" target="_blank">@influencer.ProfileLink</a></td>
+                <td>
+                    <a asp-controller="Influencer" asp-action="Update" asp-route-id="@influencer.Id"
+                       class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-controller="Influencer" asp-action="Delete" asp-route-id="@influencer.Id"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+    // Search influencers dynamically
+    document.getElementById("searchBox").addEventListener("keyup", function() {
+        var query = this.value.toLowerCase();
+        var rows = document.querySelectorAll("#influencerList tr");
+        rows.forEach(row => {
+            var name = row.cells[0].innerText.toLowerCase();
+            var skill = row.cells[1].innerText.toLowerCase();
+            row.style.display = (name.includes(query) || skill.includes(query)) ? "" : "none";
+        });
+    });
+</script>

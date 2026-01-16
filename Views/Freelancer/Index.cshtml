@@ -1,0 +1,53 @@
+﻿@model IEnumerable<CastingCompany.Models.ViewModels.Freelancer.FreelancerViewModel>
+@{
+    ViewData["Title"] = "Freelancers";
+}
+<h2>Freelancers</h2>
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Freelancer</a>
+</p>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>FullName</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Country</th>
+            <th>City</th>
+            <th>Niche</th>
+            <th>ProfileImageUrl</th>
+            <th>ProfileDescription</th>
+            <th>ProfileLink</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var freelancer in Model)
+        {
+            <tr>
+                <td>@freelancer.FullName</td>
+                <td>@freelancer.Email</td>
+                <td>@freelancer.Phone</td>
+                <td>@freelancer.Country</td>
+                <td>@freelancer.City</td>
+                <td>@freelancer.Niche</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(freelancer.ProfileImageUrl))
+                    {
+                        <img src="@freelancer.ProfileImageUrl" alt="Profile Image" width="100" height="100" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+                <td>@freelancer.ProfileDescription</td>
+                <td><a href="@freelancer.ProfileLink" target="_blank">@freelancer.ProfileLink</a></td>
+                <td>
+                    <a asp-action="Update" asp-route-id="@freelancer.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@freelancer.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

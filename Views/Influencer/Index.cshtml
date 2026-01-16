@@ -1,0 +1,39 @@
+﻿@model List<CastingCompany.Models.ViewModels.Influencers.InfluencerViewModel>
+@{
+    ViewData["Title"] = "Influencers";
+}
+
+<h2>Influencers</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Influencer</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Handle</th>
+            <th>Platform</th>
+            <th>Niche</th>
+            <th>Profile Link</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var influencer in Model)
+        {
+            <tr>
+                <td>@influencer.Name</td>
+                <td>@influencer.SocialMediaHandle</td>
+                <td>@influencer.Platform</td>
+                <td>@influencer.Niche</td>
+                <td><a href="@influencer.ProfileLink" target="_blank">@influencer.ProfileLink</a></td>
+                <td>
+                    <a asp-action="Update" asp-route-id="@influencer.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@influencer.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,49 @@
+﻿@model CastingCompany.Models.ViewModels.Influencers.InfluencerViewModel
+@{
+    ViewData["Title"] = "Edit Influencer";
+}
+
+<h2>Edit Influencer</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SocialMediaHandle" class="form-label"></label>
+        <input asp-for="SocialMediaHandle" class="form-control" />
+        <span asp-validation-for="SocialMediaHandle" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Platform" class="form-label"></label>
+        <input asp-for="Platform" class="form-control" />
+        <span asp-validation-for="Platform" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Niche" class="form-label"></label>
+        <input asp-for="Niche" class="form-control" />
+        <span asp-validation-for="Niche" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ProfileLink" class="form-label"></label>
+        <input asp-for="ProfileLink" class="form-control" />
+        <span asp-validation-for="ProfileLink" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

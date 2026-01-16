@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Selected Role";
+}
+<h2 style="text-align:center; margin-top:20px;">
+    Welcome, @(ViewBag.Username ?? "User")
+</h2>
+<h3 style="text-align:center; margin-bottom:20px;">Select Your Role</h3>
+
+<div style="display:flex; gap:40px; justify-content:center; margin-top:20px; flex-wrap:wrap;">
+
+    <div class="card-body role-card agency" onclick="location.href='/Agency/Index'">
+        <h3>Agency</h3>
+    </div>
+
+    <div class="card-body role-card freelancer" onclick="location.href='/Freelancer/Index'">
+        <h3>Freelancer</h3>
+    </div>
+
+</div>
+
+<style>
+    .role-card {
+        height: 150px;
+        width: 200px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        flex-direction: column;
+    }
+
+    .agency {
+        background: #1E90FF; 
+    }
+
+    .freelancer {
+        background: #32CD32;
+    }
+
+    .role-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+    }
+</style>
